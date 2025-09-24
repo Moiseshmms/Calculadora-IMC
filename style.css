@@ -1,0 +1,155 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    flex-direction: column; /* Organiza os elementos verticalmente */
+    justify-content: flex-start;
+    align-items: center; /* Centraliza horizontalmente */
+    padding: 30px;
+    margin: 0;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Novo container para calculadora e histórico lado a lado */
+.main-content {
+    display: flex;
+    flex-direction: row; /* Coloca calculadora e histórico lado a lado */
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px; /* Espaçamento entre os containers */
+    width: 100%;
+    max-width: 900px;
+    margin-bottom: 30px;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 5px;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+.resultado {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.dica {
+    margin-top: 10px;
+    font-style: italic;
+    color: #555;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-top: -5px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* Barra visual do IMC */
+.barra-container {
+    width: 100%;
+    height: 20px;
+    background-color: #ddd;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+/* Seção de desenvolvedores - Agora posicionada no fluxo normal do documento */
+.desenvolvedores {
+    margin-top: 30px; /* Garante espaçamento em relação aos elementos acima */
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    width: 100%;
+    max-width: 900px; /* Alinha com a largura máxima do main-content */
+}
+
+.desenvolvedores h3 {
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.clear-button {
+    background-color: #e74c3c;
+}
+
+.clear-button:hover {
+    background-color: #c0392b;
+}
+
+/* Estilos do Histórico */
+.historico-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    max-width: 400px;
+    width: 100%;
+    text-align: left;
+}
+
+.historico-container h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+#lista-historico {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#lista-historico li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+#lista-historico li:last-child {
+    border-bottom: none;
+}

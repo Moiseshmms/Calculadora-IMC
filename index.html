@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-content">
+        <div class="container">
+            <h1>Calculadora de IMC</h1>
+            <input type="text" id="nome" placeholder="Nome (Opcional)">
+            <input type="number" id="peso" placeholder="Peso (kg)">
+            <input type="number" id="altura" placeholder="Altura (cm)">
+            <input type="number" id="idade" placeholder="Idade (anos)">
+            
+            <div class="error-message" id="error-message"></div>
+
+            <button onclick="calcularIMC()">Calcular IMC</button>
+            <button class="clear-button" onclick="limparCampos()">Limpar</button>
+
+            <div class="resultado" id="resultado"></div>
+            <div class="dica" id="dica"></div>
+
+            <div class="barra-container">
+                <div class="barra" id="barraIMC"></div>
+            </div>
+        </div>
+
+        <div class="historico-container" id="historico-container">
+            <h2>Cálculos Recentes </h2>
+            <ul id="lista-historico"></ul>
+        </div>
+    </div>
+
+    <div class="desenvolvedores">
+        <h3>Desenvolvido por:</h3>
+        <p>Moisés Hammes</p>
+        <p>Thays Gomes Rodrigues</p>
+        <p>Evandee Moises Da Silva</p>
+    </div>
+
+    <script>
+        const historicoCalculos = [];
+
+        function calcularIMC() {
+            const nome = document.getElementById('nome').value || 'Anônimo';
+            const peso = parseFloat(document.getElementById('peso').value);
+            const alturaCm = parseFloat(document.getElementById('altura').value);
+            const idade = parseInt(document.getElementById('idade').value);
+            
+            const errorMessageEl = document.getElementById('error-message');
+            const resultadoEl = document.getElementById('resultado');
+            const dicaEl = document.getElementById('dica');
+            const barraEl = document.getElementById('barraIMC');
+
+            // Limpa resultados anteriores e mensagens de erro
+            resultadoEl.innerText = '';
+            dicaEl.innerText = '';
+            barraEl.style.width = '0%';
+            errorMessageEl.innerText = '';
+
+            // Validação de entrada
+            if (!peso || !alturaCm || !idade) {
+                errorMessageEl.innerText = "Por favor, preencha todos os campos.";
+                return;
+            }
+
+            // Converte altura de centímetros para metros
+            const alturaM = alturaCm / 100;
+            const imc = peso / (alturaM * alturaM);
+
+            // Define a faixa de IMC e a dica correspondente
+            let faixa, dica, cor, largura;
+
+            if (imc < 18.5) {
+                faixa = 'Abaixo do peso';
+                dica = 'É importante buscar orientação de um nutricionista para um plano alimentar seguro. Inclua alimentos ricos em proteínas como ovos, frango e leguminosas, e combine com exercícios de força para ganhar massa muscular.';
+                cor = '#3498db';
+                largura = (imc / 18.5) * 25;
+            } else if (imc >= 18.5 && imc < 25) {
+                faixa = 'Peso normal';
+                dica = 'Excelente! Mantenha hábitos saudáveis, como uma dieta balanceada com frutas e vegetais, e pratique exercícios físicos regularmente, como caminhada, corrida ou musculação, para manter a saúde e o bem-estar.';
+                cor = '#2ecc71';
+                largura = 25 + ((imc - 18.5) / (25 - 18.5)) * 25;
+            } else if (imc >= 25 && imc < 30) {
+                faixa = 'Sobrepeso';
+                dica = 'É recomendado focar na alimentação e no aumento da atividade física. Reduza o consumo de alimentos processados e açúcares, e priorize exercícios aeróbicos (como caminhada rápida ou bicicleta) e treinos de força para ajudar no controle do peso.';
+                cor = '#f1c40f';
+                largura = 50 + ((imc - 25) / (30 - 25)) * 25;
+            } else {
+                faixa = 'Obesidade';
+                dica = 'É fundamental procurar orientação de um médico e nutricionista. Adotar mudanças na alimentação, como reduzir o consumo de gorduras e açúcares, e iniciar a prática de exercícios físicos de baixo impacto, como caminhada, podem ser os primeiros passos para melhorar sua saúde.';
+                cor = '#e74c3c';
+                largura = 75 + ((imc - 30) / 50) * 25;
+                if (largura > 100) largura = 100;
+            }
+
+            // Atualiza resultado e dica
+            resultadoEl.innerText = `Seu IMC é ${imc.toFixed(2)} (${faixa})`;
+            resultadoEl.style.color = cor;
+            dicaEl.innerText = dica;
+
+            // Atualiza barra visual
+            barraEl.style.width = largura + '%';
+            barraEl.style.backgroundColor = cor;
+
+            // Adiciona o cálculo ao histórico
+            adicionarAoHistorico(nome, idade, imc.toFixed(2), faixa);
+        }
+
+        function adicionarAoHistorico(nome, idade, imc, faixa) {
+            // Adiciona o novo cálculo no início do array
+            historicoCalculos.unshift({
+                nome: nome,
+                idade: idade,
+                imc: imc,
+                faixa: faixa
+            });
+
+            // Limita o histórico aos últimos 5 itens
+            if (historicoCalculos.length > 5) {
+                historicoCalculos.pop();
+            }
+
+            renderizarHistorico();
+        }
+
+        function renderizarHistorico() {
+            const listaHistoricoEl = document.getElementById('lista-historico');
+            listaHistoricoEl.innerHTML = ''; // Limpa a lista antes de renderizar
+
+            historicoCalculos.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${item.nome}</strong> (Idade: ${item.idade}) <br>
+                    IMC: ${item.imc} (${item.faixa})
+                `;
+                listaHistoricoEl.appendChild(li);
+            });
+        }
+
+        function limparCampos() {
+            document.getElementById('nome').value = '';
+            document.getElementById('peso').value = '';
+            document.getElementById('altura').value = '';
+            document.getElementById('idade').value = '';
+            document.getElementById('resultado').innerText = '';
+            document.getElementById('dica').innerText = '';
+            document.getElementById('barraIMC').style.width = '0%';
+            document.getElementById('error-message').innerText = '';
+            document.getElementById('nome').focus();
+        }
+
+        // Foca no primeiro campo quando a página carrega
+        window.onload = function() {
+            document.getElementById('nome').focus();
+        };
+    </script>
+</body>
+</html>
